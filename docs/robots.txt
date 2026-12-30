@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/sitemap.xml
