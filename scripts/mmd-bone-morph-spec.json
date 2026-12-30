@@ -1,0 +1,74 @@
+{
+  "format": "PMX 2.0",
+  "required_bones": {
+    "root": [
+      "全ての親",
+      "センター",
+      "グルーブ"
+    ],
+    "torso": [
+      "下半身",
+      "上半身",
+      "上半身2",
+      "首",
+      "頭"
+    ],
+    "eyes": [
+      "左目",
+      "右目",
+      "両目"
+    ],
+    "leg_ik": [
+      "左足ＩＫ",
+      "右足ＩＫ",
+      "左つま先ＩＫ",
+      "右つま先ＩＫ"
+    ],
+    "arms": [
+      "左肩",
+      "左腕",
+      "左ひじ",
+      "左手首",
+      "右肩",
+      "右腕",
+      "右ひじ",
+      "右手首"
+    ]
+  },
+  "required_morphs": {
+    "eyes": [
+      "まばたき",
+      "笑い",
+      "ウィンク",
+      "ウィンク右",
+      "ウィンク２",
+      "ｳｨﾝｸ２右"
+    ],
+    "mouth": [
+      "あ",
+      "い",
+      "う",
+      "え",
+      "お",
+      "ワ",
+      "ω",
+      "にやり"
+    ],
+    "brows": [
+      "真面目",
+      "困る",
+      "にこり",
+      "怒り",
+      "上",
+      "下"
+    ]
+  },
+  "browser_converters": {
+    "vrm_to_pmx": "https://almighty.you/vrm-to-pmx",
+    "glb_to_pmx": "https://almighty.you/glb-to-pmx",
+    "image_to_mmd_en": "https://almighty.you/image-to-mmd-model",
+    "image_to_mmd_ja": "https://almighty.you/ja/image-to-mmd-model",
+    "image_to_mmd_zhtw": "https://almighty.you/zh-tw/image-to-mmd-model",
+    "image_to_mmd_ko": "https://almighty.you/ko/image-to-mmd-model"
+  }
+}
