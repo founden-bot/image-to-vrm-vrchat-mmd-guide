@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>이미지로 VRM 버튜버 아바타·VRChat·MMD 3D 모델 만들기 가이드 (2026)</title>
+  <meta name="description" content="캐릭터 일러스트 한 장으로 눈 깜빡임·립싱크가 적용된 VRM 0.x/1.0 버튜버 아바타, VRChat PC+Quest 아바타, MMD PMX 모델을 만드는 AI 워크플로 완벽 정리." />
+  <link rel="canonical" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/ko/" />
+  <link rel="alternate" hreflang="en" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/" />
+  <link rel="alternate" hreflang="ja" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/ja/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/zh-tw/" />
+  <link rel="alternate" hreflang="ko" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/ko/" />
+  <style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Noto Sans TC", "Noto Sans KR", sans-serif; color: #171717; background: #ffffff; margin: 0; line-height: 1.65; }
+  main { max-width: 820px; margin: 0 auto; padding: 36px 20px 64px; }
+  nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; font-size: 14px; }
+  nav a { color: #171717; text-decoration: none; border: 1px solid #e5e5e5; border-radius: 999px; padding: 4px 12px; }
+  nav a.active { background: #171717; color: #ffffff; border-color: #171717; }
+  h1 { font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 12px; }
+  h2 { font-size: 22px; margin: 32px 0 10px; border-top: 1px solid #e5e5e5; padding-top: 20px; }
+  p, li { color: #404040; font-size: 16px; }
+  a { color: #171717; text-underline-offset: 3px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
+  .btn { display: inline-block; background: #171717; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 500; font-size: 15px; }
+  .btn.sec { background: #f5f5f5; color: #171717; border: 1px solid #d4d4d4; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th, td { border: 1px solid #e5e5e5; padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #fafafa; font-weight: 600; color: #171717; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: #f5f5f5; border-radius: 6px; }
+  code { padding: 2px 5px; }
+  pre { padding: 14px; overflow-x: auto; border: 1px solid #e5e5e5; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e5e5; font-size: 13px; color: #737373; }
+</style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Language">
+      <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/" class="">English</a>
+      <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/ja/" class="">日本語</a>
+      <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/zh-tw/" class="">繁體中文</a>
+      <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/ko/" class="active">한국어</a>
+      <a href="https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide">GitHub Repo (MIT)</a>
+    </nav>
+    
+        <h1>이미지 한 장으로 VRM 버튜버 아바타·VRChat·MMD 모델 만들기 (2026)</h1>
+        <p>오리지널 캐릭터(OC) 일러스트나 전신 그림 한 장을 <strong>VSeeFace·Warudo·VNyan용 3D VRM 버튜버 아바타</strong>, <strong>VRChat(PC+Quest)</strong>, <strong>MMD(.pmx)</strong>로 변환하는 최신 AI 파이프라인과 무료 변환 도구를 정리했습니다.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://almighty.you/ko/image-to-vrm">이미지로 VRM 아바타 만들기 (6,900원 · 확인 후 결제)</a>
+          <a class="btn sec" href="https://almighty.you/ko/ai-vtuber-model-maker">그림으로 버튜버 3D 모델</a>
+          <a class="btn sec" href="https://almighty.you/ko/vtuber-online">웹캠 버튜버 무료 체험</a>
+        </div>
+        <h2>1. 이미지 → VRM 3D 아바타 제작 방법 비교</h2>
+        <table>
+          <thead><tr><th>방식</th><th>출력 포맷</th><th>리깅·표정·물리</th><th>비용 및 리스크</th></tr></thead>
+          <tbody>
+            <tr><td><strong><a href="https://almighty.you/ko/image-to-vrm">Almighty (미리보기 후 결제)</a></strong></td><td>VRM 0.x + 1.0, VRChat PC+Quest FBX, MMD PMX, GLB</td><td>손가락 포함 65본, 눈 깜빡임·모음 립싱크, 머리카락 스프링본 자동 적용</td><td>약 3분 만에 3D 확인 후 마음에 들 때만 6,900원 (무료 재생성 1회)</td></tr>
+            <tr><td><strong>Tripo / Meshy + Blender + Unity</strong></td><td>GLB / FBX</td><td>Blender 보정 + Unity UniVRM 수동 변환 및 블렌드셰이프 작업 필요</td><td>월 $20-$30 선구독 필요</td></tr>
+            <tr><td><strong>VRoid Studio (직접 제작)</strong></td><td>VRM 0.x / 1.0</td><td>슬라이더 기반 커스텀, 원화 복장 재현 시 수 시간 소요</td><td>무료</td></tr>
+          </tbody>
+        </table>
+        <h2>2. 깔끔한 3D 변환을 위한 원화 준비 팁</h2>
+        <ol>
+          <li><strong>정면 전신 일러스트:</strong> 머리부터 발끝까지 정면을 바라보는 그림이 관절 정렬에 가장 유리합니다.</li>
+          <li><strong>A-Pose 또는 T-Pose:</strong> 팔을 몸통에서 살짝 벌려 두면 어깨와 팔 리깅이 자연스럽게 분리됩니다.</li>
+          <li><strong>단색 또는 투명 배경:</strong> 복잡한 배경을 제거하면 머리카락과 의상 윤곽이 깔끔하게 생성됩니다.</li>
+        </ol>
+        <h2>3. 한국어 아바타 제작·무료 변환 도구 모음</h2>
+        <ul>
+          <li><strong>VRM·버튜버:</strong> <a href="https://almighty.you/ko/image-to-vrm">이미지로 VRM 만들기 (6,900원)</a> / <a href="https://almighty.you/ko/vrm-version-converter">VRM 1.0 ↔ 0.x 무료 변환</a> / <a href="https://almighty.you/ko/free-vrm-models">무료 VRM 모델 10종</a></li>
+          <li><strong>VRChat·게임 캐릭터:</strong> <a href="https://almighty.you/ko/image-to-vrchat-avatar">VRChat PC+Quest 아바타</a> / <a href="https://almighty.you/ko/image-to-game-character">3D 게임 캐릭터 만들기</a></li>
+          <li><strong>MMD·Live2D:</strong> <a href="https://almighty.you/ko/image-to-mmd-model">이미지로 MMD PMX 만들기</a> / <a href="https://almighty.you/ko/vrm-to-pmx">VRM → PMX 무료 변환</a> / <a href="https://almighty.you/ko/glb-to-pmx">GLB → PMX 변환</a> / <a href="https://almighty.you/ko/image-to-live2d">Live2D 파츠 분리 PSD</a></li>
+        </ul>
+      
+    <footer>
+      MIT open-source pipeline kit &amp; technical checklists. Powered by <a href="https://almighty.you">Almighty</a> (Look-First rigged 3D characters, zero-upload browser 3D tools, and unified REST API).
+    </footer>
+  </main>
+</body>
+</html>
