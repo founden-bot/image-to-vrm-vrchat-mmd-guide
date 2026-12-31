@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guia 2027: Transformar Imagem 2D em Avatar VRM, VRChat PC+Quest, Personagem 3D e STL com Pix (Sem Assinatura)</title>
+  <meta name="description" content="Guia técnico completo em português para criar avatar VRM 0.x/1.0, VRChat PC+Quest (<10K tris), personagem Unity/Godot e miniatura STL a partir de 1 imagem, com Pix e cartão em Reais." />
+  <link rel="canonical" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/pt/" />
+  <link rel="alternate" hreflang="en" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/" />
+  <link rel="alternate" hreflang="ja" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/ja/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/zh-tw/" />
+  <link rel="alternate" hreflang="ko" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/ko/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/pt/" />
+  <link rel="alternate" hreflang="id" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/id/" />
+  <link rel="alternate" hreflang="de" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/de/" />
+  <link rel="alternate" hreflang="fr" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/fr/" />
+  <link rel="alternate" hreflang="es" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/es/" />
+  <style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Noto Sans TC", "Noto Sans KR", sans-serif; color: #171717; background: #ffffff; margin: 0; line-height: 1.65; }
+  main { max-width: 840px; margin: 0 auto; padding: 36px 20px 64px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; font-size: 13px; }
+  nav a { color: #171717; text-decoration: none; border: 1px solid #e5e5e5; border-radius: 999px; padding: 4px 11px; }
+  nav a.active { background: #171717; color: #ffffff; border-color: #171717; }
+  h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 12px; }
+  h2 { font-size: 21px; margin: 32px 0 10px; border-top: 1px solid #e5e5e5; padding-top: 20px; }
+  p, li { color: #404040; font-size: 16px; }
+  a { color: #171717; text-underline-offset: 3px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
+  .btn { display: inline-block; background: #171717; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 500; font-size: 15px; }
+  .btn.sec { background: #f5f5f5; color: #171717; border: 1px solid #d4d4d4; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14px; }
+  th, td { border: 1px solid #e5e5e5; padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: #fafafa; font-weight: 600; color: #171717; }
+  code { background: #f5f5f5; padding: 2px 5px; border-radius: 4px; font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <nav><a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/">English</a> <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/ja/">日本語</a> <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/zh-tw/">繁體中文</a> <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/ko/">한국어</a> <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/pt/" class="active">Português</a> <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/id/">Bahasa Indonesia</a> <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/de/">Deutsch</a> <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/fr/">Français</a> <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/es/">Español</a> <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/compare/">2027 Benchmark</a></nav>
+<h1>Imagem 2D para Avatar VRM, VRChat (PC + Quest), Personagem de Jogo e STL 3D (2027)</h1>
+<p>Converta 1 desenho 2D, arte de OC ou foto em um personagem 3D com esqueleto completo (65 ossos com dedos), expressões faciais (piscar + visemas A/I/U/E/O) e física de cabelo/roupa, pronto para <strong>VSeeFace, Warudo, VRChat PC + Quest, Unity 6, Godot 4, Unreal Engine 5 e impressão 3D</strong> — com pagamento único em <strong>Reais via Pix ou cartão</strong>, sem assinatura e sem precisar criar conta antes.</p>
+<div class="cta-row">
+  <a class="btn" href="https://almighty.you/pt/image-to-vrm">Criar Avatar VRM (Veja em 3D antes · R$ 24,90)</a>
+  <a class="btn sec" href="https://almighty.you/pt/image-to-vrchat-avatar">Avatar VRChat PC + Quest</a>
+  <a class="btn sec" href="https://almighty.you/pricing#packs">Pacotes Studio em BRL (Pix · R$ 24,90 / R$ 79,90)</a>
+</div>
+<h2>Requisitos Técnicos por Plataforma</h2>
+<table>
+  <thead><tr><th>Plataforma</th><th>Formato &amp; Rig</th><th>Orçamento de Polígonos</th><th>Entrada Direta</th></tr></thead>
+  <tbody>
+    <tr><td>VSeeFace / Warudo / VNyan / VRoid Hub</td><td>VRM 0.x &amp; 1.0, 65 ossos + SpringBones + visemas</td><td>&lt; 60.000 triângulos</td><td><a href="https://almighty.you/pt/image-to-vrm">/pt/image-to-vrm</a></td></tr>
+    <tr><td>VRChat (PC + Meta Quest)</td><td>FBX 7.4 binário + 15 visemas + PhysBones</td><td>PC &lt; 60K tris, Quest &lt; 10K tris</td><td><a href="https://almighty.you/pt/image-to-vrchat-avatar">/pt/image-to-vrchat-avatar</a></td></tr>
+    <tr><td>Unity 6 / Godot 4 / Unreal Engine 5</td><td>GLB + FBX 7.4 + 10 animações</td><td>8K–60K tris, texturas PBR</td><td><a href="https://almighty.you/pt/image-to-game-character">/pt/image-to-game-character</a></td></tr>
+    <tr><td>Impressão 3D (Bambu, Prusa, Creality, Elegoo)</td><td>STL / 3MF fechado (manifold) pronto para fatiar</td><td>Malha estanque Z=0</td><td><a href="https://almighty.you/ai-miniature-maker">Miniatura 3D</a> &amp; <a href="https://almighty.you/print-stl">Preparar STL</a></td></tr>
+  </tbody>
+</table>
+<h2>Preços Transparentes em Reais (BRL · Pix ou Cartão, Sem Assinatura)</h2>
+<ul>
+  <li><strong>Look-First (veja em 3D antes de pagar):</strong> R$ 24,90 por personagem rigged completo (1 nova tentativa grátis; se não ficar com o modelo no Pix/débito, o valor volta integralmente). Kits de 4 personagens (R$ 79,90) ou 10 personagens (R$ 159,90).</li>
+  <li><strong>Pacotes de Créditos Studio (sem login):</strong> Pacote 3 modelos (R$ 24,90) ou Pacote 10 modelos (R$ 79,90), válidos por 12 meses com uso comercial incluído e exportação GLB, FBX, Blender <code>.blend</code> e STL.</li>
+  <li><strong>Ferramentas 3D gratuitas no navegador (sem upload):</strong> <a href="https://almighty.you/pt/blend-to-glb">Blend para GLB</a>, <a href="https://almighty.you/pt/vrm-to-pmx">VRM para PMX</a>, <a href="https://almighty.you/pt/png-to-vtf">PNG para VTF</a>, <a href="https://almighty.you/blend-viewer">Visualizador .blend</a>, <a href="https://almighty.you/auto-rig">Auto-Rig</a> e <a href="https://almighty.you/glb-compressor">Compressor GLB</a>.</li>
+</ul>
+<h2>Amostras CC0 Gratuitas para Testar Agora</h2>
+<p>Baixe arquivos reais gerados pela plataforma sob licença CC0: <a href="https://almighty.you/samples/avatars/dwarf-game.glb">Dwarf Game Character GLB (1,5 MB, 65 ossos, 10 animações)</a> | <a href="https://almighty.you/samples/avatars/fox.vrm">Fox VRM 0.x (11,2 MB)</a> | <a href="https://almighty.you/samples/commercial/sentinel-figure.stl">Miniatura STL 150mm (765 KB)</a>.</p>
+</main>
+</body>
+</html>
