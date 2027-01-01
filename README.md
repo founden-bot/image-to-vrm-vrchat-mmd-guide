@@ -27,3 +27,10 @@ Open-source technical checklists, Unity 2022.3 LTS VRChat budget validator (`scr
 - **VRM / VTuber (VSeeFace, Warudo, VNyan):** [Image to VRM ($5)](https://almighty.you/image-to-vrm) | [Free Webcam VTuber Test](https://almighty.you/vtuber-online) | [10 Free VRM Models](https://almighty.you/free-vrm-models)
 - **Game Dev & 3D Printing:** [Game Characters](https://almighty.you/game-characters) | [AI Miniature STL Maker](https://almighty.you/ai-miniature-maker) | [Free STL Prep](https://almighty.you/print-stl) | [Zero-Upload Browser 3D Tools](https://almighty.you/tools)
 - **OAuth 2.1 Remote MCP & REST API:** `https://almighty.you/api/mcp/connect` | [API Docs](https://almighty.you/docs/api) | [llms.txt](https://almighty.you/llms.txt)
+
+## January 2027 Multi-Character Cast Packs & Developer API
+
+- **Game Jam & Indie Cast Packs (4 rigged GLB/FBX/VRM characters for $15, see #1 first):** [almighty.you/game-jam-3d-characters](https://almighty.you/game-jam-3d-characters?utm_source=github&utm_medium=hub&utm_campaign=jan27_cast)
+- **VTuber & VRChat Multi-Avatar Sets (EN / JA / FR):** [almighty.you/vrm-avatar-set](https://almighty.you/vrm-avatar-set?utm_source=github&utm_medium=hub&utm_campaign=jan27_cast) | [almighty.you/ja/vrm-avatar-set](https://almighty.you/ja/vrm-avatar-set?utm_source=github&utm_medium=hub&utm_campaign=jan27_cast)
+- **GGJ 2027 Node/Python REST API & Godot 4 Starter Kit:** [github.com/founden-bot/ggj-2027-3d-character-kit](https://github.com/founden-bot/ggj-2027-3d-character-kit)
+- **Full-Parity 3D Character & Model REST API (Bearer Credits + Keyless HTTP 402):** [almighty.you/ai-3d-api](https://almighty.you/ai-3d-api?utm_source=github&utm_medium=hub&utm_campaign=jan27_cast)
