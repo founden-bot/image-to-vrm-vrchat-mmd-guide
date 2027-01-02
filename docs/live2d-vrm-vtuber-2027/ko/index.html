@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Live2D 파츠 분리 PSD · VRM 1.0 · VRChat 검증 CLI 및 2027 벤치마크</title>
+  <meta name="description" content="의존성 없는 Node.js CLI로 Live2D Cubism용 PSD(8BPS) RGB 8비트 및 20개 레이어 구성을 즉시 검증. 무료 CC0 연습용 PSD 6종과 VRM 아바타 비교.">
+  <link rel="canonical" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/ko/">
+  <link rel="alternate" hreflang="en" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/">
+  <link rel="alternate" hreflang="ja" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/ja/">
+  <link rel="alternate" hreflang="ko" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/ko/">
+  
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 860px; margin: 0 auto; padding: 32px 20px; line-height: 1.65; color: #171717; background: #fff; }
+  h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.25; }
+  nav { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; font-size: 14px; }
+  a { color: #111; text-decoration: underline; text-underline-offset: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  th, td { border: 1px solid #e5e5e5; padding: 10px 12px; text-align: left; }
+  th { background: #fafafa; }
+  pre { background: #f5f5f5; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 13px; }
+  .card { border: 1px solid #e5e5e5; border-radius: 12px; padding: 18px 20px; margin: 20px 0; background: #fafafa; }
+</style>
+
+</head>
+<body>
+  <nav>
+    <a href="../">English</a>
+    <a href="../ja/">日本語</a>
+    <a href="../../vrm-pmx-validator-2027/">VRM / PMX Validator</a>
+    <a href="https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide">GitHub (MIT)</a>
+  </nav>
+  <h1>Live2D 파츠 분리 PSD · VRM 1.0 · VRChat 검증 CLI (2027 실측)</h1>
+  <p>Live2D Cubism Editor 임포트 전에 PSD(8BPS) 파일의 RGB 8비트 컬러 모드, 2048x3072 해상도, 20개 필수 리깅 레이어(앞머리·뒷머리·눈썹·눈동자·흰자·속눈썹·감은 눈·입·얼굴·팔·몸통·다리)를 의존성 없는 Node.js CLI로 자동 검증합니다.</p>
+  <pre><code>git clone https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide
+node scripts/check-live2d-psd.mjs your-vtuber.psd</code></pre>
+  <div class="card">
+    <ul>
+      <li><strong>무료 CC0 Live2D 연습용 PSD 6종</strong> (회원가입 없이 즉시 PSD + 투명 PNG 다운로드): <a href="https://almighty.you/ko/free-live2d-psd">almighty.you/ko/free-live2d-psd</a></li>
+      <li><strong>그림 1장으로 Live2D 파츠 분리 PSD 생성</strong> (브라우저에서 눈 깜빡임·립싱크 먼저 확인 후 결정): <a href="https://almighty.you/ko/image-to-live2d">almighty.you/ko/image-to-live2d</a></li>
+      <li><strong>그림 1장으로 리깅된 VRM 0.x/1.0 아바타 생성</strong> (VSeeFace / Warudo / VRChat): <a href="https://almighty.you/ko/image-to-vrm">almighty.you/ko/image-to-vrm</a></li>
+      <li><strong>개발자용 REST API 및 Remote MCP 서버</strong>: <a href="https://almighty.you/api">almighty.you/api</a> &middot; <a href="https://almighty.you/mcp">almighty.you/mcp</a></li>
+    </ul>
+  </div>
+</body>
+</html>
