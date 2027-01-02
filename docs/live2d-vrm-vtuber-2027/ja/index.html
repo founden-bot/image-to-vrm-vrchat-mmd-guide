@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Live2D用パーツ分けPSD・VRM 1.0・VRChat検証CLI＆2027年実測ベンチマーク</title>
+  <meta name="description" content="依存ゼロのNode.js CLIでLive2D Cubism用PSD（8BPS）のRGB 8bit・20レイヤー構成を自動チェック。無料CC0練習用PSD 6種とVRM/VRChat比較。">
+  <link rel="canonical" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/ja/">
+  <link rel="alternate" hreflang="en" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/">
+  <link rel="alternate" hreflang="ja" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/ja/">
+  <link rel="alternate" hreflang="ko" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/ko/">
+  
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 860px; margin: 0 auto; padding: 32px 20px; line-height: 1.65; color: #171717; background: #fff; }
+  h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.25; }
+  nav { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; font-size: 14px; }
+  a { color: #111; text-decoration: underline; text-underline-offset: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  th, td { border: 1px solid #e5e5e5; padding: 10px 12px; text-align: left; }
+  th { background: #fafafa; }
+  pre { background: #f5f5f5; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 13px; }
+  .card { border: 1px solid #e5e5e5; border-radius: 12px; padding: 18px 20px; margin: 20px 0; background: #fafafa; }
+</style>
+
+</head>
+<body>
+  <nav>
+    <a href="../">English</a>
+    <a href="../ko/">한국어</a>
+    <a href="../../vrm-pmx-validator-2027/">VRM / PMX Validator</a>
+    <a href="https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide">GitHub (MIT)</a>
+  </nav>
+  <h1>Live2D用パーツ分けPSD・VRM 1.0・VRChat検証CLI（2027年実測）</h1>
+  <p>Live2D Cubism Editorに読み込む前のPSD（8BPS）のカラーモード（RGB 8bit）、解像度（2048x3072）、および必須20レイヤー（前髪・後ろ髪・眉・瞳・白目・まつ毛・閉じ目・口・顔・腕・胴体・脚）を依存ゼロのNode.js CLIで自動検証します。</p>
+  <pre><code>git clone https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide
+node scripts/check-live2d-psd.mjs your-character.psd</code></pre>
+  <div class="card">
+    <ul>
+      <li><strong>無料CC0 Live2D練習用PSD 6種</strong>（登録不要・PSD＋透過PNG保存）: <a href="https://almighty.you/ja/free-live2d-psd">almighty.you/ja/free-live2d-psd</a></li>
+      <li><strong>1枚の立ち絵からLive2Dパーツ分けPSD作成</strong>（まばたき・口パクを先に確認、納得時のみ購入・4体/10体セット対応）: <a href="https://almighty.you/ja/image-to-live2d">almighty.you/ja/image-to-live2d</a></li>
+      <li><strong>1枚のイラストからリグ済みVRMアバター作成</strong>（VSeeFace / Warudo / VRChat向け）: <a href="https://almighty.you/ja/image-to-vrm">almighty.you/ja/image-to-vrm</a></li>
+      <li><strong>ブラウザ無料VRMビューア＆MMDモデル作成</strong>: <a href="https://almighty.you/ja/vrm-viewer">almighty.you/ja/vrm-viewer</a> &middot; <a href="https://almighty.you/ja/image-to-mmd-model">almighty.you/ja/image-to-mmd-model</a></li>
+    </ul>
+  </div>
+</body>
+</html>
