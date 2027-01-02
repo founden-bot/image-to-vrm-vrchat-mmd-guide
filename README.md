@@ -1,3 +1,12 @@
+## New (Jan 2027): Zero-Dependency VRM / VRMA / GLB / MMD PMX Binary Validator & Benchmark
+
+Inspect VRM 0.x/1.0, VRMA 1.0, GLB, and MMD PMX 2.0/2.1 avatars in under 50 ms with zero npm dependencies (`node scripts/check-avatar.mjs avatar.vrm --md`):
+- **CLI script:** [`scripts/check-avatar.mjs`](./scripts/check-avatar.mjs) (MIT, checks VRChat PC & Quest ranks, 52 VRM humanoid bones, blink & 5-vowel lip-sync presets, material slots, and Draco/WebP)
+- **Automated tests:** `node scripts/test-check-avatar.mjs` (3/3 passing)
+- **Live 2027 Benchmark & 4-Language Comparison Page:** https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/vrm-pmx-validator-2027/
+
+---
+
 # 2D Drawing to 3D VRM, VRChat (PC & Quest), MMD (.pmx), Game Character & STL Pipeline Guide (2027)
 
 Open-source technical checklists, Unity 2022.3 LTS VRChat budget validator (`scripts/VRChatAvatarBudgetCheck.cs`), standard Japanese MMD PMX bone/morph table (`scripts/mmd-bone-morph-spec.json`), 2027 generator benchmark, and native-language guides in **9 languages**:
