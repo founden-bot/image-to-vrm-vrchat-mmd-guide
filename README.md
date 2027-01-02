@@ -63,3 +63,10 @@ Open-source technical checklists, Unity 2022.3 LTS VRChat budget validator (`scr
 - Zero-dependency MIT manifold & build-plate validator CLI: [`scripts/check-stl-3mf.mjs`](scripts/check-stl-3mf.mjs) ([Release `v2027.01.02-stl-3mf`](https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide/releases/tag/v2027.01.02-stl-3mf))
 - Localized benchmarks: [English](https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/stl-3mf-3d-print-2027/) · [Deutsch](https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/stl-3mf-3d-print-2027/de/) · [Français](https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/stl-3mf-3d-print-2027/fr/) · [日本語](https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/stl-3mf-3d-print-2027/ja/)
 - Direct tools: [Watertight 4-Mini ($15) & 10-Mini ($30) Packs](https://almighty.you/tabletop-miniature-packs) · [AI STL Generator ($3)](https://almighty.you/ai-stl-generator) · [Free STL Printability Checker](https://almighty.you/stl-printability-checker) · [iOS/macOS App Store](https://apps.apple.com/app/id6851774203)
+
+
+## 2027 3D Generation REST API, Remote MCP & Keyless HTTP 402 Workflows
+
+- Visual before-and-after demos & API workflow guide: [English](https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/) · [日本語](https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/ja/) · [繁體中文](https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/zh-tw/)
+- Runnable zero-dependency MIT scripts: `examples/api-quickstart.mjs` (Node.js 18+) and `examples/api_quickstart.py` (Python 3)
+- Live API & one-time 12-month credit packs ($15 Maker / $50 Studio): https://almighty.you/docs/api · https://almighty.you/pricing#packs
