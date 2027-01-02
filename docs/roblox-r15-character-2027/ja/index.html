@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Roblox Studio 3Dキャラクター &amp; R15 .rbxm アニメーション作成ガイド (2027)</title>
+<meta name="description" content="2Dイラストから約3分でリグ付きRobloxキャラクター(FBX/GLB + 10種R15 .rbxmアニメーション)、VRM、VRChatアバターを作成する2027年実測パイプライン。" />
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; max-width: 860px; margin: 40px auto; padding: 0 20px; line-height: 1.75; color: #18181b; background: #fff; }
+  table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 14px; }
+  th, td { border: 1px solid #e4e4e7; padding: 10px 12px; text-align: left; }
+  th { background: #f4f4f5; }
+  a { color: #18181b; text-decoration: underline; }
+  .cta { display: inline-block; background: #18181b; color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-right: 10px; margin-top: 8px; }
+  .cta.sec { background: #f4f4f5; color: #18181b; border: 1px solid #d4d4d8; }
+</style>
+</head>
+<body>
+<h1>Roblox Studio 3Dキャラクター &amp; R15 .rbxm アニメーション作成ガイド (2027)</h1>
+<p>Roblox Studioにカスタム3Dキャラクターを読み込むには、ポリゴン上限（UGCアクセサリ4,000面、カスタムアバター10,000面以下推奨、MeshPart 20,000面）とR15/R6用のバイナリ<code>.rbxm</code>アニメーション形式を満たす必要があります。</p>
+<p>
+  <a class="cta" href="https://almighty.you/image-to-roblox-avatar">画像からRobloxリグ付きキャラを作成（$5・見てから決済）</a>
+  <a class="cta sec" href="https://almighty.you/ja/image-to-vrm">日本語VRMアバター作成</a>
+  <a class="cta sec" href="https://almighty.you/roblox-animations">無料CC0 .rbxm 120種</a>
+</p>
+<h2>2027年 コスト・納期比較</h2>
+<table>
+  <thead>
+    <tr><th>制作方法</th><th>費用</th><th>所要時間</th><th>出力形式</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><a href="https://almighty.you/image-to-roblox-avatar">Almighty 画像からRobloxキャラ</a></strong></td>
+      <td>1体 $5（3Dプレビュー後に購入判断・不要なら0円）／4体 $15／10体 $30</td>
+      <td>約3分</td>
+      <td>リグ付きFBX、PBR GLB、R15 <code>.rbxm</code> 10動作、Blender、VRM 1.0</td>
+    </tr>
+    <tr>
+      <td><a href="https://almighty.you/ja/image-to-vrchat-avatar">Almighty VRChat (PC+Quest同梱)</a> / <a href="https://almighty.you/ja/image-to-vrm">VRM</a></td>
+      <td>1体 800円相当／4体セット25%オフ／10体セット40%オフ（全用途で混在利用可）</td>
+      <td>約3分</td>
+      <td>VRChat PC+Quest(&lt;10K) Unityパック、VRM 0.x/1.0、PMX</td>
+    </tr>
+    <tr>
+      <td>Blender + Mixamo 手作業</td>
+      <td>無料ツール・1体あたり2〜6時間</td>
+      <td>半日</td>
+      <td>手動ボーン調整・ウェイト修正・FBX/rbxm書き出し</td>
+    </tr>
+  </tbody>
+</table>
+<p>MITライセンスのGLB面数・<code>.rbxm</code>ヘッダ検証CLI（<code>scripts/check-roblox-asset.mjs</code>）およびLuau再生スクリプトは<a href="https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide">GitHubリポジトリ</a>で公開しています。英語版ベンチマーク：<a href="../">English Guide</a>。</p>
+</body>
+</html>
