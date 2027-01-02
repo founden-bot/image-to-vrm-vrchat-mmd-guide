@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2027 KI STL-, 3MF- & Tabletop-Miniaturen-Generator Vergleich (Ohne Abo)</title>
+<meta name="description" content="Gemessener Vergleich Jan 2027 für Foto-zu-STL, Mehrfarb-3MF und 32mm Tabletop-Miniaturen ohne Abo plus Open-Source MIT STL/3MF-Manifold-Prüfer." />
+<link rel="canonical" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/stl-3mf-3d-print-2027/de/" />
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #18181b; background: #fff; margin: 0; line-height: 1.65; }
+  main { max-width: 820px; margin: 0 auto; padding: 36px 20px 64px; }
+  nav { font-size: 14px; color: #52525b; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+  nav a { color: #18181b; }
+  h1 { font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 12px; }
+  h2 { font-size: 22px; margin: 36px 0 12px; }
+  p { color: #3f3f46; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+  th, td { border: 1px solid #e4e4e7; padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #f4f4f5; font-weight: 600; }
+  pre { background: #f4f4f5; border: 1px solid #e4e4e7; border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 13px; }
+  ul { padding-left: 20px; }
+  li { margin: 8px 0; }
+  a { color: #18181b; text-underline-offset: 3px; }
+  .note { background: #fafafa; border: 1px solid #e4e4e7; border-radius: 12px; padding: 14px 16px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/">All 2027 Guides</a> · <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/stl-3mf-3d-print-2027/">English</a> · <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/stl-3mf-3d-print-2027/de/">Deutsch</a> · <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/stl-3mf-3d-print-2027/fr/">Français</a> · <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/stl-3mf-3d-print-2027/ja/">日本語</a></nav>
+  <h1>2027 KI STL-, 3MF- &amp; 3D-Druck-Miniaturen Vergleich (Deutsch)</h1>
+  <p>Praxisvergleich Q1 2027 für wasserdichte STL- und 3MF-Dateien sowie eigene 28mm/32mm Tabletop-Miniaturen ohne monatliches Pflicht-Abo. Inklusive kostenloser MIT Node.js CLI zur lokalen Prüfung von Manifold-Kanten, PLA-/Resin-Volumen und Bauplatte (Bambu Lab A1 mini / P1S, Prusa MK4S, Elegoo Mars 5).</p>
+  <div class="note"><strong>Measured Jan 2027 benchmark</strong> · Open-source MIT validator: <a href="https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide/blob/main/scripts/check-stl-3mf.mjs">scripts/check-stl-3mf.mjs</a>. Disclosure: benchmark repository maintained by Almighty (<a href="https://almighty.you/tabletop-miniature-packs">almighty.you</a>).</div>
+  <h2>2027 AI STL, 3MF &amp; Tabletop Miniature Benchmark</h2>
+  <table>
+    <thead><tr><th>Tool / Workflow</th><th>Preis (Jan 2027)</th><th>3D-Vorschau vor Zahlung</th><th>Formate & Slicer-Tauglichkeit</th><th>Kommerzielle Rechte</th></tr></thead>
+    <tbody><tr><td><strong>Almighty KI STL / Foto zu 3MF</strong></td><td>3 USD Einzel-STL/3MF · 15 USD 10er-Paket · 50 USD 35er-Studio-Paket</td><td>Ja (Karte erst bei Behalten belastet, 1x kostenlos neu, kein Konto)</td><td>Wasserdichtes Binary STL, Mehrfarb-3MF, GLB, FBX, OBJ</td><td>Volle kommerzielle Nutzung</td></tr><tr><td><strong>Almighty Tabletop-Miniaturen</strong></td><td>5 USD Einzel-Miniatur · <strong>15 USD 4er-Gruppe</strong> · <strong>30 USD 10er-Trupp</strong></td><td>Ja (Miniatur #1 in 3D prüfen vor Zahlung)</td><td>28mm/32mm/75mm STL + 3MF auf Rund-/Hex-Base + bemalte GLB</td><td>Volle kommerzielle Nutzung</td></tr><tr><td>Hero Forge</td><td>7,99 USD pro STL</td><td>Ja (Baukasten)</td><td>STL (kein Foto-zu-3D)</td><td>Nur privat</td></tr><tr><td>Meshy / Tripo Pro</td><td>16-20 USD / Monat Abo</td><td>Ja (Abo-Credits)</td><td>GLB/STL (oft Netzreparatur nötig)</td><td>Nur im bezahlten Abo</td></tr></tbody>
+  </table>
+  <h2>STL & 3MF lokal auf Wasserdichtheit prüfen (MIT CLI)</h2>
+  <p>Prüft offene Kanten, nicht-manifolde Kanten, Maßhaltigkeit in Millimetern und Bauplatten-Freigabe ohne Abhängigkeiten:</p>
+  <pre><code>node scripts/check-stl-3mf.mjs orc-32mm.3mf mage-32mm.3mf sugar-skull-relief.stl
+
+orc-32mm.3mf (3mf, 4850.2 KB)
+  Triangles: 475,410 | Vertices: 237,681
+  Size (mm): 25 x 25 x 35.08
+  Volume: 2.79 cm^3 (~3.5 g solid PLA / 2.79 mL resin)
+  Manifold: PASS (watertight 2-manifold) | Degenerate tris: 0
+  Build plates: OK Bambu Lab A1 mini | OK Bambu Lab A1/P1S/X1C | OK Prusa MK4S | OK Elegoo Mars 5
+
+sugar-skull-relief.stl (binary-stl, 1953.2 KB)
+  Triangles: 40,000 | Vertices: 20,002
+  Size (mm): 72.27 x 100 x 9
+  Volume: 40.43 cm^3 (~50.1 g solid PLA)
+  Manifold: PASS (watertight 2-manifold) | Degenerate tris: 0</code></pre>
+  <h2>Direkte 3D-Druck-Tools & Pakete</h2>
+  <ul><li><a href="https://almighty.you/de/ai-stl-generator">KI STL Generator (3 USD, erst prüfen)</a> - Foto oder Text direkt in eine geschlossene, druckfertige STL-Datei</li><li><a href="https://almighty.you/tabletop-miniature-packs">4er-Party (15 USD) & 10er-Trupp (30 USD) Miniaturen-Pakete</a> - 32mm wasserdichte STL & 3MF Miniaturen mit Base</li><li><a href="https://almighty.you/de/first-3d-print">Foto oder Zeichnung in 3D-Druck-Figur (5 USD)</a> - Fertig skaliert für Bambu Lab, Prusa, Anycubic & Elegoo</li><li><a href="https://almighty.you/stl-printability-checker">Kostenloser Browser STL-Prüfer, Reparatur & Merger</a> - 100% lokal im Browser ohne Datei-Upload</li><li><a href="https://apps.apple.com/app/id6851774203">Almighty 3D App im Apple App Store (iOS & macOS)</a> - STL, 3MF & GLB direkt auf iPhone, iPad oder Mac prüfen</li></ul>
+</main>
+</body>
+</html>
