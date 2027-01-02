@@ -52,3 +52,9 @@ Open-source technical checklists, Unity 2022.3 LTS VRChat budget validator (`scr
   - English: https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/
   - 日本語: https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/ja/
   - 한국어: https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/ko/
+
+
+## Roblox Studio R15 Character & .rbxm Validator (Jan 2027)
+- **Live Benchmark (EN / JA)**: [Roblox R15 Character & .rbxm Pipeline 2027](https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/roblox-r15-character-2027/) | [日本語版](https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/roblox-r15-character-2027/ja/)
+- **MIT Zero-Dependency CLI**: `node scripts/check-roblox-asset.mjs <character.glb | animations.rbxm>` (validates 4K UGC / 10K Avatar / 20K MeshPart caps + binary `.rbxm` R15/R6 KeyframeSequence headers) + `luau/PlayRbxmAnimation.lua`.
+- **Direct Browser Tools**: [Image to Rigged Roblox Character + 10 R15 .rbxm Animations ($5 preview-first, 4 for $15, 10 for $30)](https://almighty.you/image-to-roblox-avatar) | [120+ Free CC0 .rbxm Clips](https://almighty.you/roblox-animations) | [Browser Polygon Reducer](https://almighty.you/polygon-reducer)
