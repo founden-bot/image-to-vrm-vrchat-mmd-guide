@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2027 2D立繪轉3D角色與模型生成 REST API・遠端MCP・HTTP 402 開發指南</title>
+<meta name="description" content="單張立繪轉65骨架 VRM/FBX/PMX 3D角色與32mm桌上微縮模型 STL/3MF 實測前後對照，搭配免月費 REST API、Claude/Cursor 遠端 MCP 與 HTTP 402 教學。" />
+<link rel="canonical" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/zh-tw/" />
+<link rel="alternate" hreflang="en" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/" />
+<link rel="alternate" hreflang="ja" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/ja/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/zh-tw/" />
+<meta property="og:title" content="2027 2D立繪轉3D角色與模型生成 REST API・遠端MCP・HTTP 402 開發指南" />
+<meta property="og:description" content="單張立繪轉65骨架 VRM/FBX/PMX 3D角色與32mm桌上微縮模型 STL/3MF 實測前後對照，搭配免月費 REST API、Claude/Cursor 遠端 MCP 與 HTTP 402 教學。" />
+<meta property="og:image" content="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/assets/almighty-before-after-2d-to-rigged-3d.png" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"2027 2D立繪轉3D角色與模型生成 REST API・遠端MCP・HTTP 402 開發指南","description":"單張立繪轉65骨架 VRM/FBX/PMX 3D角色與32mm桌上微縮模型 STL/3MF 實測前後對照，搭配免月費 REST API、Claude/Cursor 遠端 MCP 與 HTTP 402 教學。","datePublished":"2027-01-02","dateModified":"2027-01-02","inLanguage":"zh-Hant","author":{"@type":"Organization","name":"Almighty","url":"https://almighty.you"},"mainEntityOfPage":"https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/zh-tw/"},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Almighty 3D REST API & Keyless HTTP 402 Quickstart","programmingLanguage":["JavaScript","Python"],"license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide","targetProduct":{"@type":"SoftwareApplication","name":"Almighty 3D API & MCP","url":"https://almighty.you/docs/api"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"一定要綁月費訂閱才能使用 3D 生成與 API 嗎？","acceptedAnswer":{"@type":"Answer","text":"不用。支援單隻先看 3D 再付款（NT$160），以及 12 個月有效的一次買斷點數包（10 模型 NT$490、35 模型 $50）與 4 隻 / 10 隻角色優惠組。"}}]}]</script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Noto Sans TC", sans-serif; color: #18181b; background: #fff; margin: 0; line-height: 1.65; }
+  main { max-width: 880px; margin: 0 auto; padding: 36px 20px 64px; }
+  nav { font-size: 14px; color: #52525b; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+  nav a { color: #18181b; text-underline-offset: 3px; }
+  h1 { font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 12px; }
+  h2 { font-size: 22px; margin: 36px 0 12px; border-top: 1px solid #e4e4e7; padding-top: 22px; }
+  p, li { color: #3f3f46; }
+  figure { margin: 22px 0; padding: 12px; border: 1px solid #e4e4e7; border-radius: 14px; background: #fafafa; }
+  figure img { width: 100%; height: auto; border-radius: 10px; display: block; background: #fff; }
+  figcaption { font-size: 13px; color: #52525b; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+  th, td { border: 1px solid #e4e4e7; padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #f4f4f5; font-weight: 600; color: #18181b; }
+  pre { background: #f4f4f5; border: 1px solid #e4e4e7; border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 13px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  .note { background: #fafafa; border: 1px solid #e4e4e7; border-radius: 12px; padding: 14px 16px; font-size: 14px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
+  .btn { display: inline-block; background: #18181b; color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 10px; font-weight: 500; font-size: 14px; }
+  .btn.sec { background: #f4f4f5; color: #18181b; border: 1px solid #d4d4d4; }
+  a { color: #18181b; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/">All 2027 Guides</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/">English</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/ja/">日本語</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/zh-tw/">繁體中文 (台灣)</a>
+    <a href="https://almighty.you/openapi.json">OpenAPI JSON</a>
+    <a href="https://almighty.you/.well-known/mcp.json">MCP Manifest</a>
+  </nav>
+  <h1>2027 3D角色與模型生成 REST API・遠端 MCP・HTTP 402 指南</h1>
+  <p>用單張2D角色立繪或文字提示，自動產出 65 骨架 VRM/FBX/PMX/GLB 角色與免修模水密 STL/3MF 3D列印模型。支援免綁月費一次買斷點數包、Claude/Cursor 遠端 MCP 與免註冊 HTTP 402 呼叫。</p>
+  <div class="note"><strong>2027年1月2日實測驗證</strong> · OpenAPI 規格：<a href="https://almighty.you/openapi.json">openapi.json</a> · MIT 範例程式：<a href="https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide/blob/main/examples/api-quickstart.mjs">Node.js</a> / <a href="https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide/blob/main/examples/api_quickstart.py">Python</a>。說明：本指南由 Almighty（<a href="https://almighty.you/docs/api">almighty.you</a>）維護，以下前後對照均為單張2D圖經 AI 生成之實際3D成品。</div>
+
+  <figure>
+    <img src="../../assets/almighty-before-after-2d-to-rigged-3d.png" alt="Real 2D drawing to 65-bone rigged 3D VRM, FBX, PMX, and GLB character before-and-after outputs from Almighty" width="1280" height="720" />
+    <figcaption>前後對照實測：單張2D角色立繪轉為 65 骨架 3D 模型（約 5.9 萬面、內建眨眼與口型、10 種遊戲動作，支援 VRM 0.x/1.0、FBX、PMX、GLB）。先在瀏覽器看會動的 3D 成品再決定是否付款（單隻 NT$160・4隻組 NT$490・10隻組 NT$980）。</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../../assets/almighty-before-after-2d-to-3d-print.png" alt="Real 2D concept art and drawing to watertight 32mm tabletop miniature and 10 cm STL/3MF 3D print outputs from Almighty" width="1280" height="720" />
+    <figcaption>前後對照實測：2D設定圖與手繪圖轉為 0 破面水密 32mm 桌上微縮模型（含 25mm 底座 STL/3MF）及 10 公分列印用 STL。</figcaption>
+  </figure>
+
+  <h2>API 端點與免月費買斷方案（2027年1月）</h2>
+  <table>
+    <thead><tr><th>端點 / 流程</th><th>驗證與付款方式</th><th>輸出格式</th><th>費用（免月費訂閱）</th></tr></thead>
+    <tbody><tr><td><code>POST /api/v1/characters</code></td><td>Bearer API Key 或 網頁先看3D再付</td><td>65骨架 VRM 1.0/0.x, FBX, PMX(ZIP), GLB, STL</td><td>單隻 NT$160 · <strong>4隻組 NT$490</strong> · <strong>10隻組 NT$980</strong></td></tr><tr><td><code>POST /api/v1/generate-3d</code></td><td>Bearer API Key 或 免金鑰 HTTP 402</td><td>PBR 貼圖 GLB, FBX, 水密 STL/3MF</td><td>HTTP 402 單次 $1.00 / <strong>10模型點數包 NT$490</strong>・<strong>35模型包 $50</strong>（12個月有效）</td></tr><tr><td><code>https://almighty.you/api/mcp/connect</code></td><td>遠端 Streamable HTTP MCP (OAuth 2.1)</td><td>直接在 Claude / Cursor / VS Code 生成與轉檔 3D</td><td>免費連線，共用 12 個月點數包</td></tr></tbody>
+  </table>
+
+  <h2>將遠端 MCP 接入 Claude Desktop、Cursor 或 VS Code</h2>
+  <p>無需本機安裝 Docker 或編譯執行檔，直接貼上以下設定並於瀏覽器完成 OAuth 授權即可使用：</p>
+  <pre><code>{
+  "mcpServers": {
+    "almighty-3d": {
+      "type": "http",
+      "url": "https://almighty.you/api/mcp/connect"
+    }
+  }
+}</code></pre>
+
+  <h2>實測可用的 cURL、Node.js 與 Python 範例</h2>
+  <pre><code># 1. Inspect keyless HTTP 402 pay-per-call challenge ($1.00 USDC, no API key required)
+curl -i -X POST https://almighty.you/api/v1/generate-3d \
+  -H "Content-Type: application/json" \
+  -d '{"prompt":"stylized medieval iron lantern with warm brass trim, game prop"}'
+
+# 2. Generate a 65-bone rigged character (VRM 1.0, VRM 0.x, FBX, PMX, GLB, STL) via Bearer API key
+curl -X POST https://almighty.you/api/v1/characters \
+  -H "Authorization: Bearer $ALMIGHTY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"image_url":"https://almighty.you/samples/orc-cook/poster.webp"}'
+
+# 3. Synchronously convert GLB or VRM to VRM 1.0, VRM 0.x, FBX, PMX (ZIP), or STL
+curl -X POST https://almighty.you/api/v1/convert \
+  -H "Authorization: Bearer $ALMIGHTY_API_KEY" \
+  -F "file=@character.glb" -F "format=vrm0" -o character.vrm
+
+# Runnable zero-dependency MIT scripts in this repository:
+#   node examples/api-quickstart.mjs probe-402
+#   python3 examples/api_quickstart.py probe-402</code></pre>
+
+  <h2>繁體中文自助入口與開發文件</h2>
+  <ul><li><a href="https://almighty.you/zh-tw/image-to-vrm?set=4">VTuber / VRM 角色 4隻組（NT$490，第一隻先看3D再付）</a> - 含 VRM 0.x/1.0、FBX、PMX、GLB 與商業使用權</li><li><a href="https://almighty.you/zh-tw/image-to-game-character?set=4">遊戲角色 4隻組（NT$490）與 10隻組（NT$980）</a> - 免註冊帳號，直接支援 Unity / Godot / Roblox / Blender</li><li><a href="https://almighty.you/tabletop-miniature-packs">32mm 桌上微縮模型 4入 / 10入水密 STL+3MF 包</a> - TRPG 與戰棋玩家專用，含 25mm 底座，0 破面驗證</li><li><a href="https://almighty.you/pricing#packs">Studio & API 一次買斷點數包（10模型 / 35模型）</a> - 12個月有效，免綁月費，支援武器道具與 API 批次生成</li></ul>
+</main>
+</body>
+</html>
