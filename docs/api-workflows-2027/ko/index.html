@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2027 2D->3D 리깅 캐릭터·수밀 STL/3MF 생성 REST API & 원격 MCP 가이드 (카카오페이·네이버페이)</title>
+<meta name="description" content="2D 원화 1장을 65본 리깅 VRM/FBX/PMX 캐릭터와 0 open edges 32mm 3D 프린팅 STL/3MF로 변환하는 전후 비교 및 월구독 없는 일회성 크레딧 팩·REST API·Claude/Cursor MCP 가이드." />
+<link rel="canonical" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/ko/" />
+<link rel="alternate" hreflang="en" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/" />
+<link rel="alternate" hreflang="ja" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/ja/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/zh-tw/" />
+<link rel="alternate" hreflang="ko" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/ko/" />
+<link rel="alternate" hreflang="pt-BR" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/pt/" />
+<meta property="og:image" content="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/assets/almighty-before-after-2d-to-rigged-3d.png" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"2027 2D->3D 리깅 캐릭터·수밀 STL/3MF 생성 REST API & 원격 MCP 가이드 (카카오페이·네이버페이)","description":"2D 원화 1장을 65본 리깅 VRM/FBX/PMX 캐릭터와 0 open edges 32mm 3D 프린팅 STL/3MF로 변환하는 전후 비교 및 월구독 없는 일회성 크레딧 팩·REST API·Claude/Cursor MCP 가이드.","datePublished":"2027-01-02","dateModified":"2027-01-02","inLanguage":"ko","author":{"@type":"Organization","name":"Almighty","url":"https://almighty.you"},"mainEntityOfPage":"https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/ko/"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"월정액 구독 없이 카카오페이나 네이버페이로 3D 캐릭터나 API 크레딧을 살 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 단일 6,900원, 4캐릭터 19,900원, 10모델 Studio/API 크레딧 팩 19,900원(12개월 유효)을 구독 없이 일회성으로 결제할 수 있습니다."}}]}]</script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif; color: #18181b; background: #fff; margin: 0; line-height: 1.65; }
+  main { max-width: 880px; margin: 0 auto; padding: 36px 20px 64px; }
+  nav { font-size: 14px; color: #52525b; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+  nav a { color: #18181b; text-underline-offset: 3px; }
+  h1 { font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 12px; }
+  h2 { font-size: 22px; margin: 36px 0 12px; border-top: 1px solid #e4e4e7; padding-top: 22px; }
+  p, li { color: #3f3f46; }
+  figure { margin: 22px 0; padding: 12px; border: 1px solid #e4e4e7; border-radius: 14px; background: #fafafa; }
+  figure img { width: 100%; height: auto; border-radius: 10px; display: block; background: #fff; }
+  figcaption { font-size: 13px; color: #52525b; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+  th, td { border: 1px solid #e4e4e7; padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #f4f4f5; font-weight: 600; color: #18181b; }
+  pre { background: #f4f4f5; border: 1px solid #e4e4e7; border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 13px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  .note { background: #fafafa; border: 1px solid #e4e4e7; border-radius: 12px; padding: 14px 16px; font-size: 14px; }
+  a { color: #18181b; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/">All 2027 Guides</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/">English</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/ja/">日本語</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/zh-tw/">繁體中文</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/ko/">한국어</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/pt/">Português (BR)</a>
+  </nav>
+  <h1>2027 3D 캐릭터·모델 생성 REST API, 원격 MCP &amp; HTTP 402 가이드</h1>
+  <p>월정액 구독 없이 2D 일러스트 한 장으로 65본 리깅 3D 캐릭터(VRM 0.x/1.0, FBX, PMX, GLB, Roblox R15)와 구멍 없는 수밀 STL/3MF 3D 프린팅 모델을 생성하는 전후 실측 및 API·MCP 연동 안내입니다.</p>
+  <div class="note"><strong>2027년 1월 2일 실측</strong> · OpenAPI: <a href="https://almighty.you/openapi.json">openapi.json</a> · MIT 스크립트: <a href="https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide/blob/main/examples/api-quickstart.mjs">Node.js</a> / <a href="https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide/blob/main/examples/api_quickstart.py">Python</a>. 공지: Almighty 팀 유지 관리, 아래 3D 모델은 모두 2D 그림에서 AI로 생성한 출력물입니다.</div>
+  <figure><img src="../../assets/almighty-before-after-2d-to-rigged-3d.png" alt="2D to 65-bone rigged 3D character before and after" width="1280" height="720" /><figcaption>전후 실측: 2D 일러스트 -> 65본 리깅 3D 캐릭터 (약 5.9만 폴리곤, 눈 깜빡임·립싱크, 게임 모션 10종). 브라우저에서 3D 움직임을 먼저 확인 후 결제 (단일 6,900원 · 4종 19,900원 · 10종 39,900원, 카카오페이·네이버페이 지원).</figcaption></figure>
+  <figure><img src="../../assets/almighty-before-after-2d-to-3d-print.png" alt="2D concept art to watertight 32mm STL/3MF before and after" width="1280" height="720" /><figcaption>전후 실측: 2D 컨셉 아트 및 손그림 -> 0 open edges 검증 수밀 32mm 미니어처(25mm 베이스 STL/3MF) 및 10cm 프린팅 STL.</figcaption></figure>
+  <h2>API 엔드포인트 및 일회성 팩 요금 (2027년 1월)</h2>
+  <table><thead><tr><th>엔드포인트 / 상품</th><th>결제·인증</th><th>출력 포맷</th><th>비용 (월구독 없음)</th></tr></thead><tbody><tr><td><code>POST /api/v1/characters</code></td><td>Bearer API Key 또는 웹 선확인 후결제</td><td>65본 VRM 1.0/0.x, FBX, PMX, GLB, STL</td><td>단일 6,900원 · <strong>4종 19,900원</strong> · <strong>10종 39,900원</strong></td></tr><tr><td><code>POST /api/v1/generate-3d</code></td><td>Bearer API Key 또는 Keyless HTTP 402</td><td>PBR 텍스처 GLB, FBX, 수밀 STL/3MF</td><td>HTTP 402 $1.00 / <strong>10모델 19,900원</strong> · <strong>35모델 $50</strong> (12개월 유효)</td></tr><tr><td><code>https://almighty.you/api/mcp/connect</code></td><td>원격 Streamable HTTP MCP (OAuth 2.1)</td><td>Claude, Cursor, VS Code 직접 3D 생성·변환</td><td>연결 무료 (12개월 크레딧 팩 공용)</td></tr></tbody></table>
+  <h2>Claude Desktop / Cursor / VS Code 원격 MCP 연결</h2>
+  <p>로컬 Docker 설치 없이 아래 설정만으로 OAuth 2.1 원격 MCP 서버에 연결할 수 있습니다:</p>
+  <pre><code>{
+  "mcpServers": {
+    "almighty-3d": {
+      "type": "http",
+      "url": "https://almighty.you/api/mcp/connect"
+    }
+  }
+}</code></pre>
+  <h2>한국어 바로가기 및 문서</h2>
+  <ul><li><a href="https://almighty.you/ko/image-to-vrm?set=4">VRM / VTuber 캐릭터 4종 세트 (19,900원, 1번 캐릭터 3D 확인 후 결제)</a> - VRM 0.x/1.0, FBX, PMX, GLB 포함, 상업적 이용 가능</li><li><a href="https://almighty.you/ko/image-to-game-character?set=4">게임용 리깅 캐릭터 4종 / 10종 세트</a> - Unity, Godot, Roblox R15, Blender 호환</li><li><a href="https://almighty.you/tabletop-miniature-packs">32mm TRPG 미니어처 4입($15) / 10입($30) 수밀 STL+3MF 팩</a> - 0 open edges 검증 완료</li><li><a href="https://almighty.you/pricing#packs">Studio & API 일회성 12개월 크레딧 팩 (19,900원 / $50)</a> - 카카오페이, 네이버페이, 카드 지원</li></ul>
+</main>
+</body>
+</html>
