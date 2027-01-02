@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Guide 2027 : 2D vers 3D riggé (VRM/FBX/PMX), STL/3MF, REST API & MCP sans abonnement</title>
+<meta name="description" content="Exemples visuels avant/après 2D vers personnage 3D riggé 65 os et figurine 32mm STL/3MF étanche, plus REST API, HTTP 402 et MCP distant pour Claude et Cursor en euros sans abonnement." />
+<link rel="canonical" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/fr/" />
+<link rel="alternate" hreflang="en" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/" />
+<link rel="alternate" hreflang="ja" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/ja/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/zh-tw/" />
+<link rel="alternate" hreflang="ko" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/ko/" />
+<link rel="alternate" hreflang="pt-BR" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/pt/" />
+<link rel="alternate" hreflang="fr" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/fr/" />
+<link rel="alternate" hreflang="de" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/de/" />
+<link rel="alternate" hreflang="es" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/es/" />
+<meta property="og:image" content="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/assets/almighty-before-after-2d-to-rigged-3d.png" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Guide 2027 : 2D vers 3D riggé (VRM/FBX/PMX), STL/3MF, REST API & MCP sans abonnement","description":"Exemples visuels avant/après 2D vers personnage 3D riggé 65 os et figurine 32mm STL/3MF étanche, plus REST API, HTTP 402 et MCP distant pour Claude et Cursor en euros sans abonnement.","datePublished":"2027-01-02","dateModified":"2027-01-02","inLanguage":"fr","author":{"@type":"Organization","name":"Almighty","url":"https://almighty.you"},"mainEntityOfPage":"https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/fr/"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Faut-il un abonnement mensuel pour générer des personnages 3D ou utiliser l'API ?","acceptedAnswer":{"@type":"Answer","text":"Non. Vous pouvez payer 4,90 € par personnage après aperçu 3D, ou choisir des packs uniques valides 12 mois (4 personnages 14,50 €, 10 modèles Studio/API 14,50 €)."}}]}]</script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #18181b; background: #fff; margin: 0; line-height: 1.65; }
+  main { max-width: 880px; margin: 0 auto; padding: 36px 20px 64px; }
+  nav { font-size: 14px; color: #52525b; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+  nav a { color: #18181b; text-underline-offset: 3px; }
+  h1 { font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 12px; }
+  h2 { font-size: 22px; margin: 36px 0 12px; border-top: 1px solid #e4e4e7; padding-top: 22px; }
+  p, li { color: #3f3f46; }
+  figure { margin: 22px 0; padding: 12px; border: 1px solid #e4e4e7; border-radius: 14px; background: #fafafa; }
+  figure img { width: 100%; height: auto; border-radius: 10px; display: block; background: #fff; }
+  figcaption { font-size: 13px; color: #52525b; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+  th, td { border: 1px solid #e4e4e7; padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #f4f4f5; font-weight: 600; color: #18181b; }
+  pre { background: #f4f4f5; border: 1px solid #e4e4e7; border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 13px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  .note { background: #fafafa; border: 1px solid #e4e4e7; border-radius: 12px; padding: 14px 16px; font-size: 14px; }
+  a { color: #18181b; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/">All 2027 Guides</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/">English</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/fr/">Français</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/de/">Deutsch</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/es/">Español</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/ja/">日本語</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/zh-tw/">繁體中文</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/ko/">한국어</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/pt/">Português</a>
+  </nav>
+  <h1>Guide 2027 : Personnages 3D riggés, STL/3MF étanches, REST API &amp; MCP (EUR)</h1>
+  <p>Transformez une illustration 2D en personnage 3D à 65 os (VRM 0.x/1.0, FBX, PMX, GLB, Roblox R15) ou en figurine 32mm étanche (STL + 3MF) avec aperçu 3D avant paiement, ou automatisez vos pipelines via REST API et MCP distant.</p>
+  <div class="note"><strong>Vérifié le 2 janvier 2027</strong> · OpenAPI : <a href="https://almighty.you/openapi.json">openapi.json</a> · Scripts MIT : <a href="https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide/blob/main/examples/api-quickstart.mjs">Node.js</a> / <a href="https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide/blob/main/examples/api_quickstart.py">Python</a>. Transparence : guide maintenu par Almighty (<a href="https://almighty.you">almighty.you</a>) ; tous les exemples 3D ci-dessous sont générés par IA depuis des dessins 2D.</div>
+  <figure><img src="../../assets/almighty-before-after-2d-to-rigged-3d.png" alt="Avant et après 2D vers personnage 3D riggé 65 os VRM FBX PMX GLB" width="1280" height="720" /><figcaption>Avant / après réel : un dessin 2D converti en personnage 3D riggé 65 os (~59k triangles, clignements, lip-sync, 10 animations). Inspectez le modèle en 3D avant de payer (4,90 € l'unité, 14,50 € les 4, 28,90 € les 10).</figcaption></figure>
+  <figure><img src="../../assets/almighty-before-after-2d-to-3d-print.png" alt="Avant et après concept 2D vers figurine 32mm STL 3MF étanche" width="1280" height="720" /><figcaption>Avant / après réel : concept art 2D et dessin d'enfant convertis en figurine 32mm étanche (0 bord ouvert, socle 25mm STL/3MF) et STL 10 cm prêt pour Bambu Studio / PrusaSlicer.</figcaption></figure>
+  <h2>Endpoints API & Packs uniques en euros (Janvier 2027)</h2>
+  <table><thead><tr><th>Endpoint / Flux</th><th>Paiement / Auth</th><th>Formats exportés</th><th>Tarif (sans abonnement mensuel)</th></tr></thead><tbody><tr><td><code>POST /api/v1/characters</code></td><td>Clé API Bearer ou checkout 3D avant paiement</td><td>65 os VRM 1.0/0.x, FBX, PMX (ZIP), GLB, Roblox R15, STL</td><td>4,90 € l'unité · <strong>14,50 € les 4</strong> · <strong>28,90 € les 10</strong></td></tr><tr><td><code>POST /api/v1/generate-3d</code></td><td>Clé API Bearer ou HTTP 402 sans clé</td><td>GLB PBR, FBX, STL/3MF étanche</td><td>HTTP 402 1,00 $ · <strong>10 modèles 14,50 €</strong> · <strong>35 modèles 50 $</strong> (valides 12 mois)</td></tr><tr><td><code>https://almighty.you/api/mcp/connect</code></td><td>MCP distant Streamable HTTP (OAuth 2.1)</td><td>Génération et conversion 3D dans Claude Desktop, Cursor, VS Code</td><td>Connexion gratuite (partage vos crédits 12 mois)</td></tr></tbody></table>
+  <h2>Connecter le MCP distant à Claude Desktop, Cursor ou VS Code</h2>
+  <p>Aucune installation Docker requise. Ajoutez ce bloc à votre configuration MCP :</p>
+  <pre><code>{
+  "mcpServers": {
+    "almighty-3d": {
+      "type": "http",
+      "url": "https://almighty.you/api/mcp/connect"
+    }
+  }
+}</code></pre>
+  <h2>Accès direct en français (EUR, sans abonnement)</h2>
+  <ul><li><a href="https://almighty.you/fr/image-to-vrm?set=4">Pack 4 personnages VRM / VTuber (14,50 €, aperçu 3D du n°1 avant paiement)</a> - VRM 0.x/1.0, FBX, PMX, GLB avec droits commerciaux</li><li><a href="https://almighty.you/fr/vtuber-model-cost">Comparatif 2027 : Prix d'un modèle VTuber (4,90 € IA vs 300 €-2 500 €)</a> - Sources vérifiées + créateur 3D intégré</li><li><a href="https://almighty.you/fr/vrchat-avatar-commission-price">Comparatif 2027 : Prix d'un avatar VRChat (PC + Quest inclus)</a> - Compare commissions, BOOTH et génération IA</li><li><a href="https://almighty.you/tabletop-miniature-packs">Packs Figurines 32mm étanches STL + 3MF (4 pour 14,50 € / 10 pour 28,90 €)</a> - 0 bord ouvert vérifié par script MIT</li><li><a href="https://almighty.you/pricing#packs">Packs Studio & API valides 12 mois (10 modèles 14,50 € / 35 modèles 50 $)</a> - Sans abonnement, droits commerciaux inclus</li></ul>
+</main>
+</body>
+</html>
