@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Live2D Layered PSD, VRM 1.0, VRChat &amp; 3D API Benchmark (2027) | Open-Source Validator</title>
+  <meta name="description" content="Zero-dependency MIT Live2D Cubism PSD (8BPS) & VRM/VRChat binary validator CLI, 6 verified 2048x3072 20-layer CC0 Live2D models, and REST/MCP API specs.">
+  <link rel="canonical" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/">
+  <link rel="alternate" hreflang="en" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/">
+  <link rel="alternate" hreflang="ja" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/ja/">
+  <link rel="alternate" hreflang="ko" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/ko/">
+  
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 860px; margin: 0 auto; padding: 32px 20px; line-height: 1.65; color: #171717; background: #fff; }
+  h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.25; }
+  nav { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; font-size: 14px; }
+  a { color: #111; text-decoration: underline; text-underline-offset: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  th, td { border: 1px solid #e5e5e5; padding: 10px 12px; text-align: left; }
+  th { background: #fafafa; }
+  pre { background: #f5f5f5; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 13px; }
+  .card { border: 1px solid #e5e5e5; border-radius: 12px; padding: 18px 20px; margin: 20px 0; background: #fafafa; }
+</style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Live2D Cubism PSD (8BPS) & Manifest Validator CLI",
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": "JavaScript",
+        "runtimePlatform": "Node.js",
+        "codeRepository": "https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide",
+        "url": "https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide/blob/main/scripts/check-live2d-psd.mjs"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many layers does a Live2D Cubism PSD need for VTuber streaming?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A practical VTube Studio or nizima LIVE starter PSD separates 20 transparent RGBA layers at 2048x3072 RGB 8-bit: front hair, back hair, left/right brows, closed eyes, lashes, irises, eye whites, open/closed mouth, nose, face base, left/right arms, body, and legs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can VTubers download free CC0 Live2D practice PSDs and rigged VRM models?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Almighty provides 6 free CC0 20-layer Live2D practice PSDs at https://almighty.you/free-live2d-psd and free rigged VRM 0.x/1.0 avatars at https://almighty.you/free-vrm-models with no account required. Custom image-to-Live2D PSD or image-to-VRM models preview moving in the browser first and cost $5 only if kept (4-character packs $15, 10-character packs $30)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav>
+    <a href="../">Guide Home</a>
+    <a href="../vrm-pmx-validator-2027/">VRM / PMX Validator</a>
+    <a href="./ja/">日本語</a>
+    <a href="./ko/">한국어</a>
+    <a href="https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide">GitHub Repo (MIT)</a>
+  </nav>
+  <h1>Live2D Layered PSD, VRM 1.0, VRChat &amp; 3D API Benchmark (2027)</h1>
+  <p>Open-source MIT validation scripts and verified 2027 asset specs for VTuber Live2D Cubism PSDs, 3D VRM 0.x/1.0 avatars, VRChat PC/Quest models, and automated REST/MCP 3D pipelines.</p>
+
+  <h2>1. Zero-Dependency Live2D PSD (8BPS) Validator CLI</h2>
+  <pre><code>git clone https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide
+node scripts/check-live2d-psd.mjs your-vtuber-model.psd</code></pre>
+  <p>Checks Photoshop <code>8BPS</code> headers (RGB 8-bit requirement for Live2D Cubism Editor), canvas dimensions, layer count, and required rigging groups (<code>face</code>, <code>iris/white/lash/closed</code>, <code>brow</code>, <code>mouth</code>, <code>fronthair</code>, <code>backhair</code>, <code>body</code>, <code>armL/armR</code>) in milliseconds with zero npm dependencies.</p>
+
+  <h2>2. Verified 6 CC0 Live2D Practice Models (2048x3072, 20 Layers)</h2>
+  <table>
+    <thead><tr><th>Sample</th><th>Canvas</th><th>RGBA Layers</th><th>Pack Size</th><th>Cubism Ready</th></tr></thead>
+    <tbody>
+      <tr><td>boy-whole</td><td>2048 x 3072</td><td>20</td><td>1,476.8 KB</td><td>Pass</td></tr>
+      <tr><td>elf-whole</td><td>2048 x 3072</td><td>20</td><td>3,114.0 KB</td><td>Pass</td></tr>
+      <tr><td>fox-whole</td><td>2048 x 3072</td><td>20</td><td>1,725.5 KB</td><td>Pass</td></tr>
+      <tr><td>headphones-whole</td><td>2048 x 3072</td><td>20</td><td>1,793.2 KB</td><td>Pass</td></tr>
+      <tr><td>kimono-whole</td><td>2048 x 3072</td><td>20</td><td>2,655.7 KB</td><td>Pass</td></tr>
+      <tr><td>wizard-whole</td><td>2048 x 3072</td><td>20</td><td>2,178.4 KB</td><td>Pass</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Live2D PSD vs 3D VRM vs VRChat vs Indie Game Cast (2027)</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Free 6 CC0 Live2D Practice PSDs</strong> (instant browser PSD + transparent PNG export): <a href="https://almighty.you/free-live2d-psd">almighty.you/free-live2d-psd</a></li>
+      <li><strong>Picture to Layered Live2D PSD</strong> (~20 clean chroma-keyed layers, preview blinking/talking first, $5 only if kept, 4-pack $15 / 10-pack $30): <a href="https://almighty.you/image-to-live2d">almighty.you/image-to-live2d</a></li>
+      <li><strong>Picture to Rigged VRM 0.x/1.0 Avatar</strong> (VSeeFace, Warudo, VRChat SDK, 65 bones + 5-vowel lip-sync, $5 only if kept): <a href="https://almighty.you/image-to-vrm">almighty.you/image-to-vrm</a></li>
+      <li><strong>4-Character Indie Game / Game Jam Cast Pack</strong> ($15, see #1 first, GLB/FBX/VRM): <a href="https://almighty.you/game-jam-3d-characters">almighty.you/game-jam-3d-characters</a></li>
+      <li><strong>REST API &amp; Remote MCP Server</strong> (Claude Code, Cursor, Windsurf, CI): <a href="https://almighty.you/api">almighty.you/api</a> &middot; <a href="https://almighty.you/mcp">almighty.you/mcp</a></li>
+    </ul>
+  </div>
+
+  <h2>4. Quick REST &amp; MCP Integration for API Builders</h2>
+  <pre><code># Discover MCP tools (Streamable HTTP, no local binary needed)
+curl -s https://almighty.you/.well-known/mcp/server-card.json
+
+# Inspect full API reference &amp; OpenAPI schema
+curl -s https://almighty.you/openapi.json</code></pre>
+</body>
+</html>
