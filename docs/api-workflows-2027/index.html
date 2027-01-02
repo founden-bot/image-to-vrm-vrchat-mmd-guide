@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2027 3D Character & Asset Generation REST API, Remote MCP & Keyless HTTP 402 Workflows</title>
+<meta name="description" content="Visual before-and-after 2D-to-3D proof plus tested REST API, Claude/Cursor remote OAuth MCP, and keyless HTTP 402 pay-per-call workflows for rigged VRM/FBX/PMX characters and watertight STL/3MF 3D prints." />
+<link rel="canonical" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/" />
+<link rel="alternate" hreflang="en" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/" />
+<link rel="alternate" hreflang="ja" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/ja/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/zh-tw/" />
+<meta property="og:title" content="2027 3D Character & Asset Generation REST API, Remote MCP & Keyless HTTP 402 Workflows" />
+<meta property="og:description" content="Visual before-and-after 2D-to-3D proof plus tested REST API, Claude/Cursor remote OAuth MCP, and keyless HTTP 402 pay-per-call workflows for rigged VRM/FBX/PMX characters and watertight STL/3MF 3D prints." />
+<meta property="og:image" content="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/assets/almighty-before-after-2d-to-rigged-3d.png" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"2027 3D Character & Asset Generation REST API, Remote MCP & Keyless HTTP 402 Workflows","description":"Visual before-and-after 2D-to-3D proof plus tested REST API, Claude/Cursor remote OAuth MCP, and keyless HTTP 402 pay-per-call workflows for rigged VRM/FBX/PMX characters and watertight STL/3MF 3D prints.","datePublished":"2027-01-02","dateModified":"2027-01-02","inLanguage":"en","author":{"@type":"Organization","name":"Almighty","url":"https://almighty.you"},"mainEntityOfPage":"https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/"},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Almighty 3D REST API & Keyless HTTP 402 Quickstart","programmingLanguage":["JavaScript","Python"],"license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide","targetProduct":{"@type":"SoftwareApplication","name":"Almighty 3D API & MCP","url":"https://almighty.you/docs/api"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can an AI agent or script generate a 3D GLB model without creating an account or API key?","acceptedAnswer":{"@type":"Answer","text":"Yes. POST https://almighty.you/api/v1/generate-3d supports keyless HTTP 402 payment challenges ($1.00 USDC via Tempo or Base EVM) and returns a free status_url polling endpoint delivering a textured binary glTF 2.0 (.glb) file in about 60 seconds."}},{"@type":"Question","name":"Does Almighty require a monthly subscription for API or 3D character packs?","acceptedAnswer":{"@type":"Answer","text":"No. You can buy one-time 12-month Studio/API credit packs ($15 for 10 models, $50 for 35 models) or Look-First rigged character sets ($5 single, $15 for 4, $30 for 10) where you inspect character #1 moving in 3D before paying."}}]}]</script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Noto Sans TC", sans-serif; color: #18181b; background: #fff; margin: 0; line-height: 1.65; }
+  main { max-width: 880px; margin: 0 auto; padding: 36px 20px 64px; }
+  nav { font-size: 14px; color: #52525b; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+  nav a { color: #18181b; text-underline-offset: 3px; }
+  h1 { font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 12px; }
+  h2 { font-size: 22px; margin: 36px 0 12px; border-top: 1px solid #e4e4e7; padding-top: 22px; }
+  p, li { color: #3f3f46; }
+  figure { margin: 22px 0; padding: 12px; border: 1px solid #e4e4e7; border-radius: 14px; background: #fafafa; }
+  figure img { width: 100%; height: auto; border-radius: 10px; display: block; background: #fff; }
+  figcaption { font-size: 13px; color: #52525b; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+  th, td { border: 1px solid #e4e4e7; padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #f4f4f5; font-weight: 600; color: #18181b; }
+  pre { background: #f4f4f5; border: 1px solid #e4e4e7; border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 13px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  .note { background: #fafafa; border: 1px solid #e4e4e7; border-radius: 12px; padding: 14px 16px; font-size: 14px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
+  .btn { display: inline-block; background: #18181b; color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 10px; font-weight: 500; font-size: 14px; }
+  .btn.sec { background: #f4f4f5; color: #18181b; border: 1px solid #d4d4d4; }
+  a { color: #18181b; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/">All 2027 Guides</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/">English</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/ja/">日本語</a>
+    <a href="https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/api-workflows-2027/zh-tw/">繁體中文 (台灣)</a>
+    <a href="https://almighty.you/openapi.json">OpenAPI JSON</a>
+    <a href="https://almighty.you/.well-known/mcp.json">MCP Manifest</a>
+  </nav>
+  <h1>2027 3D Generation REST API, Remote MCP &amp; Keyless HTTP 402 Workflows</h1>
+  <p>Complete developer and studio guide to generating 65-bone rigged 3D characters (VRM 0.x/1.0, FBX, PMX, GLB, Roblox R15) and watertight STL/3MF 3D-print assets via REST API, Claude/Cursor Streamable HTTP MCP, or keyless HTTP 402 pay-per-call without monthly subscriptions.</p>
+  <div class="note"><strong>Verified Jan 2, 2027</strong> · Live OpenAPI spec: <a href="https://almighty.you/openapi.json">openapi.json</a> · MIT scripts: <a href="https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide/blob/main/examples/api-quickstart.mjs">Node.js</a> and <a href="https://github.com/founden-bot/image-to-vrm-vrchat-mmd-guide/blob/main/examples/api_quickstart.py">Python</a>. Disclosure: maintained by Almighty (<a href="https://almighty.you/docs/api">almighty.you/docs/api</a>); all 3D examples shown below are AI-generated from 2D reference art.</div>
+
+  <figure>
+    <img src="../assets/almighty-before-after-2d-to-rigged-3d.png" alt="Real 2D drawing to 65-bone rigged 3D VRM, FBX, PMX, and GLB character before-and-after outputs from Almighty" width="1280" height="720" />
+    <figcaption>Before and after: single 2D illustration to 65-bone rigged 3D character (~59k tris, blinks/lip-sync, 10 game moves, exported in VRM 0.x, VRM 1.0, FBX, PMX, GLB, and STL). Inspect moving in 3D before paying ($5 single, $15 for 4, $30 for 10).</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../assets/almighty-before-after-2d-to-3d-print.png" alt="Real 2D concept art and drawing to watertight 32mm tabletop miniature and 10 cm STL/3MF 3D print outputs from Almighty" width="1280" height="720" />
+    <figcaption>Before and after: 2D concept art and hand-drawn sketch to watertight 2-manifold 32mm tabletop miniature (.3mf/.stl on 25mm base) and 10 cm printable STL with 0 open edges.</figcaption>
+  </figure>
+
+  <h2>Live Endpoints & One-Time Credit Pack Pricing (Jan 2027)</h2>
+  <table>
+    <thead><tr><th>Endpoint / Flow</th><th>Auth & Payment</th><th>Outputs</th><th>Cost (No Monthly Subscription)</th></tr></thead>
+    <tbody><tr><td><code>POST /api/v1/characters</code></td><td>Bearer API key or Look-First web checkout</td><td>65-bone VRM 1.0, VRM 0.x, FBX, PMX (ZIP), GLB, STL</td><td>$5 single · <strong>$15 for 4 ($3.75/ea)</strong> · <strong>$30 for 10 ($3.00/ea)</strong></td></tr><tr><td><code>POST /api/v1/generate-3d</code></td><td>Bearer API key OR keyless HTTP 402 (Tempo/Base USDC)</td><td>Textured PBR GLB, FBX, watertight STL/3MF</td><td>$1.00 keyless HTTP 402, or <strong>$15 for 10 models ($1.50/ea)</strong> / <strong>$50 for 35 models</strong> (12-mo credits)</td></tr><tr><td><code>POST /api/v1/rig</code> &amp; <code>/api/v1/texture</code></td><td>Bearer API key (Studio &amp; API credit packs)</td><td>AI humanoid/quadruped/creature rig or PBR texture repaint</td><td>Draws from shared 12-month credit packs ($15 / $50)</td></tr><tr><td><code>POST /api/v1/convert</code></td><td>Bearer API key (synchronous)</td><td>GLB/VRM to VRM 1.0, VRM 0.x, FBX, PMX ZIP, STL, portable GLB</td><td>Included for active API/Studio credit accounts</td></tr><tr><td><code>https://almighty.you/api/mcp/connect</code></td><td>Remote Streamable HTTP MCP (OAuth 2.1)</td><td>Claude, Cursor, VS Code, Windsurf native 3D tools + Stripe refill links</td><td>Free to connect; uses your 12-month credit balance or Look-First orders</td></tr></tbody>
+  </table>
+
+  <h2>Connect Remote MCP to Claude Desktop, Cursor, or VS Code</h2>
+  <p>Almighty exposes an OAuth 2.1 Streamable HTTP MCP server (no local Docker or binary install needed). Add this entry to your MCP config and connect once in your browser:</p>
+  <pre><code>{
+  "mcpServers": {
+    "almighty-3d": {
+      "type": "http",
+      "url": "https://almighty.you/api/mcp/connect"
+    }
+  }
+}</code></pre>
+
+  <h2>Tested cURL, Node.js 18+, and Python 3 Calls</h2>
+  <pre><code># 1. Inspect keyless HTTP 402 pay-per-call challenge ($1.00 USDC, no API key required)
+curl -i -X POST https://almighty.you/api/v1/generate-3d \
+  -H "Content-Type: application/json" \
+  -d '{"prompt":"stylized medieval iron lantern with warm brass trim, game prop"}'
+
+# 2. Generate a 65-bone rigged character (VRM 1.0, VRM 0.x, FBX, PMX, GLB, STL) via Bearer API key
+curl -X POST https://almighty.you/api/v1/characters \
+  -H "Authorization: Bearer $ALMIGHTY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"image_url":"https://almighty.you/samples/orc-cook/poster.webp"}'
+
+# 3. Synchronously convert GLB or VRM to VRM 1.0, VRM 0.x, FBX, PMX (ZIP), or STL
+curl -X POST https://almighty.you/api/v1/convert \
+  -H "Authorization: Bearer $ALMIGHTY_API_KEY" \
+  -F "file=@character.glb" -F "format=vrm0" -o character.vrm
+
+# Runnable zero-dependency MIT scripts in this repository:
+#   node examples/api-quickstart.mjs probe-402
+#   python3 examples/api_quickstart.py probe-402</code></pre>
+
+  <h2>Direct Self-Serve Flows & Documentation</h2>
+  <ul><li><a href="https://almighty.you/docs/api">Interactive REST API Reference & OpenAPI Docs</a> - Full schemas for /v1/characters, /v1/generate-3d, /v1/rig, /v1/texture, and /v1/convert</li><li><a href="https://almighty.you/pricing#packs">One-Time 12-Month Credit Packs ($15 Maker / $50 Studio)</a> - Shared across web Studio, REST API, and Remote MCP with full commercial rights</li><li><a href="https://almighty.you/image-to-game-character?set=4">4 Rigged 3D Characters Pack ($15, $3.75/character)</a> - Inspect character #1 moving in 3D before paying, no account required</li><li><a href="https://almighty.you/tabletop-miniature-packs">4-Mini ($15) & 10-Mini ($30) Watertight STL/3MF Packs</a> - Custom 28mm/32mm/75mm tabletop miniatures from portraits, 0 open edges verified</li><li><a href="https://almighty.you/mcp">Remote MCP Server Setup Guide</a> - Claude, Cursor, VS Code, and autonomous agent setup</li></ul>
+</main>
+</body>
+</html>
