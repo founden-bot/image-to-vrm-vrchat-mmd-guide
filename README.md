@@ -43,3 +43,12 @@ Open-source technical checklists, Unity 2022.3 LTS VRChat budget validator (`scr
 - **VTuber & VRChat Multi-Avatar Sets (EN / JA / FR):** [almighty.you/vrm-avatar-set](https://almighty.you/vrm-avatar-set?utm_source=github&utm_medium=hub&utm_campaign=jan27_cast) | [almighty.you/ja/vrm-avatar-set](https://almighty.you/ja/vrm-avatar-set?utm_source=github&utm_medium=hub&utm_campaign=jan27_cast)
 - **GGJ 2027 Node/Python REST API & Godot 4 Starter Kit:** [github.com/founden-bot/ggj-2027-3d-character-kit](https://github.com/founden-bot/ggj-2027-3d-character-kit)
 - **Full-Parity 3D Character & Model REST API (Bearer Credits + Keyless HTTP 402):** [almighty.you/ai-3d-api](https://almighty.you/ai-3d-api?utm_source=github&utm_medium=hub&utm_campaign=jan27_cast)
+
+
+## Live2D Layered PSD (8BPS) Validator & 2027 VTuber / API Benchmark (EN / JA / KO)
+
+- Zero-dependency Live2D Cubism PSD & manifest checker: `node scripts/check-live2d-psd.mjs <file.psd|live2d.json>`
+- Benchmarks & specs (6 verified 2048x3072 20-layer CC0 Live2D models + REST/MCP API):
+  - English: https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/
+  - 日本語: https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/ja/
+  - 한국어: https://founden-bot.github.io/image-to-vrm-vrchat-mmd-guide/live2d-vrm-vtuber-2027/ko/
